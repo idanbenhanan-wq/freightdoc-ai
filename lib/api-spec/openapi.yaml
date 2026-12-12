@@ -1,0 +1,712 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: FreightDoc AI - Shipping Document Extraction & Discrepancy Analyzer API
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: shipments
+    description: Shipment document packets and AI analysis
+  - name: discrepancies
+    description: Cross-document discrepancy resolution
+  - name: samples
+    description: Pre-built realistic freight document samples for live demos
+  - name: governance
+    description: Enterprise AI governance, kill switch, HITL controls, and immutable audit logs
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  /shipments/summary:
+    get:
+      operationId: getShipmentsSummary
+      tags: [shipments]
+      summary: Dashboard summary metrics
+      description: Returns aggregate KPIs, status breakdown, and estimated ROI metrics
+      responses:
+        "200":
+          description: Summary metrics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ShipmentsSummary"
+
+  /shipments:
+    get:
+      operationId: listShipments
+      tags: [shipments]
+      summary: List analyzed shipment packets
+      parameters:
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [all, verified, needs_review, critical_mismatch]
+        - name: search
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of shipments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ShipmentListItem"
+
+  /shipments/analyze:
+    post:
+      operationId: analyzeShipment
+      tags: [shipments]
+      summary: Analyze shipping documents with AI
+      description: Extracts structured freight fields, cross-checks documents for discrepancies, drafts correction email, and saves the packet
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AnalyzeShipmentInput"
+      responses:
+        "201":
+          description: Analyzed shipment packet
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ShipmentDetail"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /shipments/{id}:
+    get:
+      operationId: getShipment
+      tags: [shipments]
+      summary: Get full shipment detail with documents and discrepancies
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Shipment detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ShipmentDetail"
+        "404":
+          description: Shipment not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    patch:
+      operationId: updateShipment
+      tags: [shipments]
+      summary: Update extracted fields or approval status on a shipment
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ShipmentUpdate"
+      responses:
+        "200":
+          description: Updated shipment detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ShipmentDetail"
+        "404":
+          description: Shipment not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    delete:
+      operationId: deleteShipment
+      tags: [shipments]
+      summary: Delete a shipment packet
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeleteResult"
+        "404":
+          description: Shipment not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /discrepancies/{id}:
+    patch:
+      operationId: updateDiscrepancy
+      tags: [discrepancies]
+      summary: Resolve or reopen a discrepancy
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DiscrepancyUpdate"
+      responses:
+        "200":
+          description: Updated discrepancy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Discrepancy"
+        "404":
+          description: Discrepancy not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /samples:
+    get:
+      operationId: listSamples
+      tags: [samples]
+      summary: List pre-built realistic freight document sample packets
+      responses:
+        "200":
+          description: Sample packets
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SamplePacket"
+
+  /governance/state:
+    get:
+      operationId: getGovernanceState
+      tags: [governance]
+      summary: Get live AI governance controls, kill switch status, and daily usage telemetry
+      responses:
+        "200":
+          description: Current governance state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GovernanceState"
+
+  /governance/controls:
+    patch:
+      operationId: updateGovernanceControls
+      tags: [governance]
+      summary: Update AI kill switch, HITL approval gate policy, or daily AI call budget
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GovernanceControlsUpdate"
+      responses:
+        "200":
+          description: Updated governance state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GovernanceState"
+        "400":
+          description: Invalid control update
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /governance/audit-logs:
+    get:
+      operationId: listAuditLogs
+      tags: [governance]
+      summary: List immutable audit log entries for all AI, HITL, security, and governance events
+      parameters:
+        - name: outcome
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [all, allowed, blocked, error]
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 200
+      responses:
+        "200":
+          description: Audit log entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AuditLogEntry"
+
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+
+    ErrorResponse:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+
+    DeleteResult:
+      type: object
+      required: [deleted, id]
+      properties:
+        deleted:
+          type: boolean
+        id:
+          type: integer
+
+    DocumentInput:
+      type: object
+      required: [docType, fileName, content]
+      properties:
+        docType:
+          type: string
+          enum: [bill_of_lading, commercial_invoice, packing_list, arrival_notice]
+        fileName:
+          type: string
+          minLength: 1
+        content:
+          type: string
+          minLength: 1
+        imageDataUrl:
+          type: ["string", "null"]
+
+    AnalyzeShipmentInput:
+      type: object
+      required: [documents]
+      properties:
+        referenceTitle:
+          type: ["string", "null"]
+        documents:
+          type: array
+          minItems: 1
+          items:
+            $ref: "#/components/schemas/DocumentInput"
+
+    ShipmentDocument:
+      type: object
+      required: [id, shipmentId, docType, fileName, rawText, extractedFields, createdAt]
+      properties:
+        id:
+          type: integer
+        shipmentId:
+          type: integer
+        docType:
+          type: string
+          enum: [bill_of_lading, commercial_invoice, packing_list, arrival_notice]
+        fileName:
+          type: string
+        rawText:
+          type: string
+        extractedFields:
+          type: object
+          additionalProperties:
+            type: ["string", "number", "null"]
+        createdAt:
+          type: string
+
+    Discrepancy:
+      type: object
+      required:
+        - id
+        - shipmentId
+        - fieldName
+        - severity
+        - docALabel
+        - docAValue
+        - docBLabel
+        - docBValue
+        - explanation
+        - recommendedAction
+        - status
+      properties:
+        id:
+          type: integer
+        shipmentId:
+          type: integer
+        fieldName:
+          type: string
+        severity:
+          type: string
+          enum: [critical, warning, info]
+        docALabel:
+          type: string
+        docAValue:
+          type: string
+        docBLabel:
+          type: string
+        docBValue:
+          type: string
+        explanation:
+          type: string
+        recommendedAction:
+          type: string
+        status:
+          type: string
+          enum: [open, resolved, dismissed]
+        resolutionNote:
+          type: ["string", "null"]
+
+    DiscrepancyUpdate:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          enum: [open, resolved, dismissed]
+        resolutionNote:
+          type: ["string", "null"]
+
+    ShipmentListItem:
+      type: object
+      required:
+        - id
+        - referenceNumber
+        - title
+        - shipper
+        - consignee
+        - originPort
+        - destinationPort
+        - containerNumber
+        - status
+        - confidenceScore
+        - openDiscrepancyCount
+        - totalDiscrepancyCount
+        - documentCount
+        - minutesSaved
+        - createdAt
+      properties:
+        id:
+          type: integer
+        referenceNumber:
+          type: string
+        title:
+          type: string
+        shipper:
+          type: string
+        consignee:
+          type: string
+        originPort:
+          type: string
+        destinationPort:
+          type: string
+        containerNumber:
+          type: ["string", "null"]
+        vesselVoyage:
+          type: ["string", "null"]
+        eta:
+          type: ["string", "null"]
+        status:
+          type: string
+          enum: [verified, needs_review, critical_mismatch]
+        confidenceScore:
+          type: number
+        openDiscrepancyCount:
+          type: integer
+        totalDiscrepancyCount:
+          type: integer
+        documentCount:
+          type: integer
+        minutesSaved:
+          type: integer
+        createdAt:
+          type: string
+
+    ShipmentDetail:
+      type: object
+      required:
+        - id
+        - referenceNumber
+        - title
+        - blNumber
+        - containerNumber
+        - vesselVoyage
+        - shipper
+        - consignee
+        - originPort
+        - destinationPort
+        - incoterms
+        - grossWeightKg
+        - packageCount
+        - totalValueUsd
+        - hsCodes
+        - eta
+        - status
+        - confidenceScore
+        - minutesSaved
+        - aiSummary
+        - correctionEmailDraft
+        - documents
+        - discrepancies
+        - createdAt
+      properties:
+        id:
+          type: integer
+        referenceNumber:
+          type: string
+        title:
+          type: string
+        blNumber:
+          type: ["string", "null"]
+        containerNumber:
+          type: ["string", "null"]
+        vesselVoyage:
+          type: ["string", "null"]
+        shipper:
+          type: string
+        consignee:
+          type: string
+        originPort:
+          type: string
+        destinationPort:
+          type: string
+        incoterms:
+          type: ["string", "null"]
+        grossWeightKg:
+          type: ["number", "null"]
+        packageCount:
+          type: ["integer", "null"]
+        totalValueUsd:
+          type: ["number", "null"]
+        hsCodes:
+          type: array
+          items:
+            type: string
+        eta:
+          type: ["string", "null"]
+        status:
+          type: string
+          enum: [verified, needs_review, critical_mismatch]
+        confidenceScore:
+          type: number
+        minutesSaved:
+          type: integer
+        aiSummary:
+          type: string
+        correctionEmailDraft:
+          type: ["string", "null"]
+        documents:
+          type: array
+          items:
+            $ref: "#/components/schemas/ShipmentDocument"
+        discrepancies:
+          type: array
+          items:
+            $ref: "#/components/schemas/Discrepancy"
+        createdAt:
+          type: string
+
+    ShipmentUpdate:
+      type: object
+      properties:
+        blNumber:
+          type: ["string", "null"]
+        containerNumber:
+          type: ["string", "null"]
+        vesselVoyage:
+          type: ["string", "null"]
+        shipper:
+          type: string
+        consignee:
+          type: string
+        originPort:
+          type: string
+        destinationPort:
+          type: string
+        incoterms:
+          type: ["string", "null"]
+        grossWeightKg:
+          type: ["number", "null"]
+        packageCount:
+          type: ["integer", "null"]
+        totalValueUsd:
+          type: ["number", "null"]
+        eta:
+          type: ["string", "null"]
+        status:
+          type: string
+          enum: [verified, needs_review, critical_mismatch]
+
+    ShipmentsSummary:
+      type: object
+      required:
+        - totalShipments
+        - verifiedCount
+        - needsReviewCount
+        - criticalMismatchCount
+        - totalDiscrepanciesCaught
+        - openDiscrepancies
+        - avgConfidenceScore
+        - totalHoursSaved
+        - estimatedMonthlySavingsUsd
+      properties:
+        totalShipments:
+          type: integer
+        verifiedCount:
+          type: integer
+        needsReviewCount:
+          type: integer
+        criticalMismatchCount:
+          type: integer
+        totalDiscrepanciesCaught:
+          type: integer
+        openDiscrepancies:
+          type: integer
+        avgConfidenceScore:
+          type: number
+        totalHoursSaved:
+          type: number
+        estimatedMonthlySavingsUsd:
+          type: number
+
+    SamplePacket:
+      type: object
+      required: [id, title, lane, description, expectedOutcome, documents]
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        lane:
+          type: string
+        description:
+          type: string
+        expectedOutcome:
+          type: string
+        documents:
+          type: array
+          items:
+            $ref: "#/components/schemas/DocumentInput"
+
+    GovernanceState:
+      type: object
+      required:
+        - killSwitchActive
+        - requireZeroCriticalToApprove
+        - maxDailyAnalyses
+        - todayAnalysesCount
+        - totalAuditEvents
+        - blockedEventsCount
+        - updatedAt
+      properties:
+        killSwitchActive:
+          type: boolean
+        requireZeroCriticalToApprove:
+          type: boolean
+        maxDailyAnalyses:
+          type: integer
+        todayAnalysesCount:
+          type: integer
+        totalAuditEvents:
+          type: integer
+        blockedEventsCount:
+          type: integer
+        updatedAt:
+          type: string
+
+    GovernanceControlsUpdate:
+      type: object
+      properties:
+        killSwitchActive:
+          type: boolean
+        requireZeroCriticalToApprove:
+          type: boolean
+        maxDailyAnalyses:
+          type: integer
+          minimum: 1
+          maximum: 1000
+
+    AuditLogEntry:
+      type: object
+      required:
+        - id
+        - action
+        - outcome
+        - actor
+        - resourceType
+        - resourceId
+        - summary
+        - metadata
+        - createdAt
+      properties:
+        id:
+          type: integer
+        action:
+          type: string
+        outcome:
+          type: string
+          enum: [allowed, blocked, error]
+        actor:
+          type: string
+        resourceType:
+          type: string
+        resourceId:
+          type: ["string", "null"]
+        summary:
+          type: string
+        metadata:
+          type: object
+          additionalProperties:
+            type: ["string", "number", "boolean", "null"]
+        createdAt:
+          type: string

@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "FreightDoc AI"
+description = "AI-powered shipping document extraction and cross-document discrepancy analyzer for freight forwarders. Upload or test realistic Bills of Lading, Commercial Invoices, and Packing Lists to extract structured fields, catch discrepancies before customs, estimate time saved, and export clean ERP-ready data."
+version = "1.0.0"
+id = "artifacts/freightdoc-ai"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23750
+
+[services.development]
+run = "pnpm --filter @workspace/freightdoc-ai run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/freightdoc-ai", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/freightdoc-ai/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23750"
+BASE_PATH = "/"

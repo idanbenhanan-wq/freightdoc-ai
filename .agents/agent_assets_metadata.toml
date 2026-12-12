@@ -1,0 +1,72 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "CCI557rRPJ8sai2QzT39x"
+uri = "file://generated-artifacts/FreightDoc-AI-Portfolio.html"
+type = "html"
+title = "FreightDoc AI — פורטפוליו מלא מעודכן (שקיפות ROI מלאה)"
+description = "תיק הפרויקט המעודכן עם צילום המסך החדש של מסך ה-ROI, תיוג מפורש של מודל הסימולציה, סרטון ה-Pitch המעודכן ודוח האבטחה (10/10)."
+logical_id = "abbf3229-da6c-466f-8266-db13da2a8394"
+content_hash = "sha256:10e546a3cd35e7e6d6a0214ba4250ac53cddecac564c800b9fb10ee0172732a1"
+size = 16640481
+mtime_ms = 1797071497500
+storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:d1948ecd-1863-493c-9a86-283ce74d7336/abbf3229-da6c-466f-8266-db13da2a8394/640b585a-eb03-4b3d-8ce8-3415659974e3"
+storage_version_token = "1797071530168013"
+content_type = "text/html"
+
+[[outputs]]
+id = "cM74FvtWJ6A8Z14AlAM4a"
+uri = "file://attached_assets/generated_videos/freightdoc-ai-showcase.mp4"
+type = "video"
+title = "FreightDoc AI — סרטון תדמית 1080p (16:9)"
+description = "סרטון תדמית קולנועי באיכות 1080p (16:9) שנוצר מפריים פתיחה של Nano Banana המדגים סריקה ואימות אוטומטיים של מכולות בנמל."
+logical_id = "48244cee-d115-4b13-bce3-625dac361766"
+content_hash = "sha256:8cf5a86e9e3a3a27887522887778d55509128f8c9fa4462175c73617803a7e79"
+size = 10244586
+mtime_ms = 1797064572109
+storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:d1948ecd-1863-493c-9a86-283ce74d7336/48244cee-d115-4b13-bce3-625dac361766/8301ed67-97b7-484d-9b2a-a5fa5fc1deec"
+storage_version_token = "1797064601550186"
+content_type = "video/mp4"
+
+[[outputs]]
+id = "0ewS2cIRgehCS1t-xt-Xd"
+uri = "file://attached_assets/generated_videos/freightdoc-ai-pitch-film.mp4"
+type = "video"
+title = "FreightDoc AI — סרטון Pitch מעודכן עם ניסוח ROI שקוף (38 שניות · 1080p)"
+description = "הגרסה המעודכנת של סרטון ה-Pitch ב-1080p עם קריינות אנגלית שמתייגת בבירור את מספרי ה-ROI כסימולציה לפרופיל משלח בינוני."
+logical_id = "9a7f5033-aa32-4c63-8bc4-f766db582dcc"
+content_hash = "sha256:f67f5f6c88ef303a9dcf780406da2c76d6d9bc8de7494c6058558fdf31d00791"
+size = 10280741
+mtime_ms = 1797071496628
+storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:d1948ecd-1863-493c-9a86-283ce74d7336/9a7f5033-aa32-4c63-8bc4-f766db582dcc/6e6881fd-f440-41a0-9192-2367c3408394"
+storage_version_token = "1797071528545178"
+content_type = "video/mp4"
+
+[[outputs]]
+id = "VO8BtXFayOa_oWyFP-Bp7"
+uri = "file://generated-artifacts/FreightDoc-AI-User-Guide.html"
+type = "html"
+title = "FreightDoc AI — מדריך הפעלה צעד אחר צעד"
+description = "מדריך שימוש ותפעול מלא בעברית (מוכן להדפסה ל-PDF) המכסה את סיור האונבורדינג, ניתוח מסמכים חי, פתרון חריגות HITL, הפעלת Kill Switch, כיול ROI והרצת בדיקות האבטחה."
+logical_id = "06ef4784-ccc5-4926-8f64-9fd0d6c0ab05"
+content_hash = "sha256:cddfc23832c8b197566e6afaadaea36863f31beca59682345ca2532567c671d8"
+size = 11723
+mtime_ms = 1797071815384
+storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:d1948ecd-1863-493c-9a86-283ce74d7336/06ef4784-ccc5-4926-8f64-9fd0d6c0ab05/333fc1c4-9e52-4b31-977b-0212f23187fa"
+storage_version_token = "1797071875013498"
+content_type = "text/html"
+
+[[outputs]]
+id = "k-4XNCMEck_f8XrmH4Mv5"
+uri = "file://generated-artifacts/FreightDoc-AI-Presentation-Kit.zip"
+type = "unspecified"
+title = "FreightDoc AI — חבילת הצגה מלאה לראיון (ZIP)"
+description = "חבילה אחת מסודרת להורדה הכוללת: הפורטפוליו המלא ודוח האבטחה (HTML), סרטון ה-Pitch ב-1080p עם קריינות באנגלית (MP4), מדריך ההפעלה צעד-אחר-צעד (HTML), תסריט 3 דקות לראיון (MD) ו-3 צילומי מסך."
+logical_id = "508a3f2e-db9e-4f64-8389-fb8b03146a36"
+content_hash = "sha256:c045d35624ecbbd647725019cc56a4aa96071fb898f8e2cdf1e060e626b19de9"
+size = 22982531
+mtime_ms = 1797071966929
+storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:d1948ecd-1863-493c-9a86-283ce74d7336/508a3f2e-db9e-4f64-8389-fb8b03146a36/a4206893-5ef2-423c-8a09-8f29691e0823"
+storage_version_token = "1797071978523754"
+content_type = "application/octet-stream"
