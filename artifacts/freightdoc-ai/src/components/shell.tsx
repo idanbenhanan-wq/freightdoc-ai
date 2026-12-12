@@ -79,6 +79,12 @@ export function Shell({ children }: { children: ReactNode }) {
         </div>
       </header>
       <main className="mx-auto max-w-[1400px] px-4 py-8 md:px-8">{children}</main>
+      <footer className="mx-auto max-w-[1400px] border-t px-4 py-6 text-xs text-muted-foreground md:px-8 flex flex-wrap items-center justify-between gap-2">
+        <span>© 2026 Idan Ben Hanan · FreightDoc AI · All Rights Reserved.</span>
+        <span className="font-mono text-[10px] uppercase tracking-widest">
+          Portfolio &amp; Evaluation Build
+        </span>
+      </footer>
       <OnboardingTour open={tourOpen} onClose={() => setTourOpen(false)} />
     </div>
   );
